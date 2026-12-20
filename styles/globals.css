@@ -1,0 +1,195 @@
+/* Modified for the signed-link meeting edition. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background-color: #111;
+}
+
+html,
+body {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  max-width: 500px;
+  padding-inline: 2rem;
+}
+
+.header > img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+}
+
+.header > h2 {
+  font-family: 'TWK Everett', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 144%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+footer {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  background-color: var(--lk-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+footer a,
+h2 a {
+  color: #ff6352;
+  text-decoration-color: #a33529;
+  text-underline-offset: 0.125em;
+}
+
+footer a:hover,
+h2 a {
+  text-decoration-color: #ff6352;
+}
+
+h2 a {
+  text-decoration: none;
+}
+
+/* ── 共享屏幕时:不渲染自己的共享画面,四角画直角框 ─────────────────
+ *
+ * 为什么:浏览器共享「整个屏幕」会把会议页自己拍进去。若页面里还显示着
+ * 「我正在共享的画面」,这个预览又被拍进去,画面里套画面,无限延伸。
+ * 做法(同腾讯会议):共享者本端把自己的共享 tile 藏掉,不预览;
+ * 另在视口四角画直角框 + 顶部「正在共享屏幕」,告诉共享者此刻在共享。
+ * 被拍进去的只是几个角标和一行字,不含任何会议画面,不会再套娃。
+ * 观看者收到的是原始流,不受影响。
+ * 选择器依据:livekit 的 tile 带 data-lk-source / data-lk-local-participant。
+ */
+.lk-participant-tile[data-lk-source='screen_share'][data-lk-local-participant='true'] {
+  visibility: hidden !important;
+}
+
+.meet-share-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.meet-share-frame .corner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border: 0 solid #2fc26b;
+}
+.meet-share-frame .tl { top: 0; left: 0; border-top-width: 4px; border-left-width: 4px; }
+.meet-share-frame .tr { top: 0; right: 0; border-top-width: 4px; border-right-width: 4px; }
+.meet-share-frame .bl { bottom: 0; left: 0; border-bottom-width: 4px; border-left-width: 4px; }
+.meet-share-frame .br { bottom: 0; right: 0; border-bottom-width: 4px; border-right-width: 4px; }
+.meet-share-frame .label {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2fc26b;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 14px;
+  border-radius: 0 0 8px 8px;
+  white-space: nowrap;
+}
+
+/* ── 名字条:没开视频的人不占格,收成一排(无头像) ───────────────────
+ * 由 lib/MeetLayout.tsx 渲染。无人开视频也无共享时 .full:名牌居中;
+ * 有画面时 .strip:顶部一条窄栏,把空间让给画面。
+ */
+.meet-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.meet-main .lk-grid-layout-wrapper,
+.meet-main .lk-focus-layout-wrapper {
+  height: auto;
+  flex: 1;
+  min-height: 0;
+}
+.meet-focus-solo.lk-focus-layout {
+  grid-template-columns: 1fr;
+}
+.meet-namebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.meet-namebar.full {
+  flex: 1;
+  align-content: center;
+  justify-content: center;
+  gap: 12px;
+}
+.meet-namebar.strip {
+  flex: none;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  justify-content: flex-start;
+}
+.meet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  max-width: 220px;
+  padding: 6px 12px;
+  background: #1f2227;
+  color: #e8eaed;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1;
+}
+.meet-namebar.full .meet-chip {
+  padding: 12px 20px;
+  font-size: 16px;
+}
+.meet-chip .mic {
+  flex: none;
+  color: #9aa0a6;
+}
+.meet-chip .mic.off {
+  color: #6b7078;
+}
+.meet-chip.speaking {
+  border-color: #2fc26b;
+}
+.meet-chip.speaking .mic {
+  color: #2fc26b;
+}
+.meet-chip .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meet-chip .me {
+  color: #9aa0a6;
+  font-size: 0.85em;
+}
+
+/* 进会前:手机宽度下两个设备按钮换行,LiveKit 给按钮组的 height:100% 会按容器高撑大、压住昵称框和进入按钮 */
+.lk-prejoin .lk-button-group-container > .lk-button-group {
+  height: auto;
+}

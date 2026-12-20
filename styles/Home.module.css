@@ -1,0 +1,268 @@
+/* Modified for the signed-link meeting edition. */
+.main {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  justify-content: center;
+  place-content: center;
+  justify-items: center;
+  overflow: auto;
+  flex-grow: 1;
+}
+
+.tabContainer {
+  width: 100%;
+  max-width: 500px;
+  padding-inline: 2rem;
+}
+
+.tabSelect {
+  display: flex;
+  justify-content: stretch;
+  gap: 0.125rem;
+  padding: 0.125rem;
+  margin: 0 auto 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem;
+}
+
+.tabSelect > * {
+  width: 100%;
+}
+
+.tabContent {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem;
+}
+
+/* ─── 首页 DIY：极简发起页（dark + glow + glass） ──────── */
+
+.landingRoot {
+  /* 覆盖 .main 的 grid，给我们做整页背景 */
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+  font-family: "SF Pro Display", "PingFang SC", "Helvetica Neue", -apple-system, sans-serif;
+  background: #0b0b0d;
+  overflow: hidden;
+}
+
+/* 背景：两团渐变光晕 + 网格 */
+.bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(120px);
+  opacity: 0.25;
+  animation: landingFloat 10s ease-in-out infinite;
+}
+.glow1 { width: 320px; height: 320px; background: #ff6b6b; top: -100px; left: -100px; }
+.glow2 { width: 300px; height: 300px; background: #ff9257; right: -120px; bottom: -120px; animation-delay: 2s; }
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+}
+
+@keyframes landingFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(20px); }
+}
+@keyframes landingFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.landing {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  animation: landingFadeUp 0.8s ease;
+  color: #fff;
+}
+
+/* 顶部品牌 */
+.brand {
+  margin-bottom: 36px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.logoDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b6b, #ff9257);
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+}
+.logoText {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #fff;
+}
+.landingSub {
+  color: #9ea3ae;
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* 卡片：frosted glass */
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 30%);
+  pointer-events: none;
+}
+
+/* 链接框：左侧链接 + 右侧"点击复制"提示 */
+.linkBox {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.linkBox:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.linkBox:hover .linkHint {
+  color: #fff;
+}
+.linkText {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  color: #d8dbe3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.linkHint {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #9ea3ae;
+  transition: color 0.15s ease;
+}
+.linkBoxCopied {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.08);
+}
+.linkBoxCopied .linkText {
+  color: #86efac;
+}
+.linkBoxCopied .linkHint {
+  color: #86efac;
+}
+
+/* 渐变大按钮 */
+.bigCta {
+  width: 100%;
+  height: 64px;
+  border: none;
+  outline: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ff6b6b, #ff9257);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(255, 107, 107, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.bigCta:hover:not(:disabled) {
+  box-shadow: 0 16px 50px rgba(255, 107, 107, 0.28);
+}
+.bigCta:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.bigCta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 卡片底部辅助操作 */
+.landingActions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.linkBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #9ea3ae;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.linkBtn:hover:not(:disabled) {
+  color: #fff;
+}
+.linkBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.landingHint {
+  margin-top: 30px;
+  color: #9ea3ae;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .landingRoot { align-items: flex-start; padding-top: 72px; }
+  .logoText { font-size: 38px; }
+  .card { padding: 24px; border-radius: 26px; }
+  .bigCta { height: 60px; font-size: 19px; }
+  .landingSub { font-size: 16px; }
+}

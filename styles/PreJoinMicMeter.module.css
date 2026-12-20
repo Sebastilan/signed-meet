@@ -1,0 +1,61 @@
+/* Modified for the signed-link meeting edition. */
+/* PreJoinMicMeter.module.css — pre-join 顶部居中的胶囊音量条 */
+
+.meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 10px 18px;
+
+  font-family: "SF Pro Display", "PingFang SC", -apple-system, sans-serif;
+  color: #fff;
+  font-size: 14px;
+  user-select: none;
+
+  margin: 16px auto;
+  position: relative;
+  z-index: 5;
+}
+
+.label {
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.meter[data-state="denied"] .label {
+  color: #ef4444;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+}
+
+.bar {
+  width: 4px;
+  border-radius: 2px;
+  background: #22c55e;
+  transition: height 0.06s ease-out, opacity 0.06s ease-out;
+}
+
+.meter[data-state="denied"] .bar,
+.meter[data-state="loading"] .bar {
+  background: #6b7280;
+}
+
+@media (max-width: 640px) {
+  .meter {
+    padding: 8px 14px;
+    font-size: 13px;
+    gap: 10px;
+  }
+  .bars { height: 24px; }
+}

@@ -1,0 +1,66 @@
+/* Modified for the signed-link meeting edition. */
+/* MicMeter.module.css — 会议内右下角浮动音量条 */
+
+.meter {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;             /* 避开 LiveKit 底部控制栏 */
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 8px 12px;
+
+  font-family: "SF Pro Display", "PingFang SC", -apple-system, sans-serif;
+  color: #fff;
+
+  user-select: none;
+  pointer-events: none;     /* 不挡用户操作 */
+  transition: opacity 0.2s ease;
+}
+
+.meter[data-muted="true"] {
+  opacity: 0.7;
+}
+
+.icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+}
+
+.bar {
+  width: 4px;
+  border-radius: 2px;
+  background: #22c55e;      /* 默认开麦绿色 */
+  transition: height 0.08s ease-out, opacity 0.08s ease-out;
+}
+
+.meter[data-muted="true"] .bar {
+  background: #6b7280;       /* 静音灰色 */
+}
+
+/* 手机端缩小 */
+@media (max-width: 640px) {
+  .meter {
+    right: 12px;
+    bottom: 76px;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .bars { height: 20px; }
+  .bar { width: 3px; }
+}
